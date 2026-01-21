@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>EventScape Pro | Smart Event Platform</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <div class="logo">EventScape<span>Pro</span></div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="login.html" class="btn-outline">Login</a>
+    <a href="register.html" class="btn-primary">Get Started</a>
+    <button id="themeToggle" class="theme-btn">🌙</button>
+
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Smart Event Discovery &<br><span>Event Operations Platform</span></h1>
+    <p>
+      EventScape Pro connects audiences, verified organizers, and administrators
+      to manage events from discovery to live execution — all in one platform.
+    </p>
+
+    <div class="hero-actions">
+      <a href="register.html" class="btn-primary">Explore Events</a>
+      <a href="#how" class="btn-secondary">How It Works</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="trust">
+  <p>Trusted by event organizers, cultural institutions & communities</p>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <h2>What EventScape Pro Offers</h2>
+
+<div class="feature-grid">
+  <div class="feature-card accent-1">
+    <h3>Event Discovery</h3>
+    <p>Discover verified events by category, city and popularity.</p>
+  </div>
+
+  <div class="feature-card accent-2">
+    <h3>Secure Ticketing</h3>
+    <p>QR-based digital tickets with secure online payments.</p>
+  </div>
+
+  <div class="feature-card accent-3">
+    <h3>Live Monitoring</h3>
+    <p>Track attendance and event status in real time.</p>
+  </div>
+
+  <div class="feature-card accent-3">
+    <h3>Incident Management</h3>
+    <p>Report and resolve on-ground issues during live events.</p>
+  </div>
+
+  <div class="feature-card accent-2">
+    <h3>Organizer Control</h3>
+    <p>Create events, manage tickets and monitor sales.</p>
+  </div>
+
+  <div class="feature-card accent-1">
+    <h3>Admin Verification</h3>
+    <p>Approve events and organizers to ensure platform trust.</p>
+  </div>
+</div>
+
+
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <h2>How EventScape Pro Works</h2>
+
+  <div class="steps">
+    <div class="step">Organizer creates event</div>
+    <div class="step">Admin verifies & approves</div>
+    <div class="step">Users discover & book tickets</div>
+    <div class="step">QR entry & live monitoring</div>
+    <div class="step">Incident handling & completion</div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <h2>Ready to Experience Smarter Events?</h2>
+  <a href="register.html" class="btn-primary">Create Your Account</a>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>© 2026 EventScape Pro | Smart Event Operations Platform</p>
+</footer>
+
+</body>
+<script>
+const toggle = document.getElementById("themeToggle");
+
+toggle.addEventListener("click", () => {
+  document.body.classList.toggle("light");
+
+  toggle.textContent = 
+    document.body.classList.contains("light") ? "🌞" : "🌙";
+});
+</script>
+<script>
+const steps = document.querySelectorAll(".step");
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+    }
+  });
+}, { threshold: 0.2 });
+
+steps.forEach(step => observer.observe(step));
+</script>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign Up | EventScape</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<section class="auth-container">
+<div class="auth-card">
+<h2>Create Your Account</h2>
+<p>Join EventScape and discover amazing events</p>
+
+<form id="registerForm" novalidate>
+  <div id="formMessage"></div>
+
+<div class="input-group">
+<label>Full Name</label>
+<input type="text" id="name">
+<small></small>
+</div>
+
+<div class="input-group">
+<label>Email</label>
+<input type="email" id="email">
+<small></small>
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password">
+<small></small>
+</div>
+
+<div class="input-group">
+<label>Register As</label>
+<select id="role">
+<option value="audience">Audience</option>
+<option value="organizer">Organizer</option>
+</select>
+</div>
+
+<button class="btn primary" id="signupBtn" disabled>Sign Up</button>
+</form>
+
+<p class="auth-footer">
+Already have an account? <a href="login.html">Login</a>
+</p>
+
+</div>
+</section>
+
+<script>
+const nameInput = document.getElementById("name");
+const emailInput = document.getElementById("email");
+const passInput = document.getElementById("password");
+const signupBtn = document.getElementById("signupBtn");
+
+function validateName() {
+  if (nameInput.value.trim().length < 3) {
+    nameInput.nextElementSibling.textContent = "Enter full name";
+    nameInput.className = "invalid";
+    return false;
+  }
+  nameInput.nextElementSibling.textContent = "";
+  nameInput.className = "valid";
+  return true;
+}
+
+function validateEmail() {
+  const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!re.test(emailInput.value)) {
+    emailInput.nextElementSibling.textContent = "Invalid email";
+    emailInput.className = "invalid";
+    return false;
+  }
+  emailInput.nextElementSibling.textContent = "";
+  emailInput.className = "valid";
+  return true;
+}
+
+// function validatePassword() {
+//   if (passInput.value.length < 8) {
+//     passInput.nextElementSibling.textContent = "Minimum 8 characters";
+//     passInput.className = "invalid";
+//     return false;
+//   }
+//   passInput.nextElementSibling.textContent = "";
+//   passInput.className = "valid";
+//   return true;
+// }
+function validatePassword() {
+  const value = passInput.value;
+  const error = passInput.nextElementSibling;
+
+  const hasLetter = /[a-zA-Z]/.test(value);
+  const hasNumber = /[0-9]/.test(value);
+  const hasSpecial = /[^a-zA-Z0-9]/.test(value);
+
+  if (value.length < 8) {
+    error.textContent = "Minimum 8 characters";
+    passInput.className = "invalid";
+    return false;
+  }
+
+  if (!hasLetter || !hasNumber || !hasSpecial) {
+    error.textContent = "Must include letter, number & special character";
+    passInput.className = "invalid";
+    return false;
+  }
+
+  error.textContent = "";
+  passInput.className = "valid";
+  return true;
+}
+
+
+function checkForm() {
+  signupBtn.disabled = !(validateName() & validateEmail() & validatePassword());
+}
+
+nameInput.addEventListener("input", checkForm);
+emailInput.addEventListener("input", checkForm);
+passInput.addEventListener("input", checkForm);
+
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!validateName() || !validateEmail() || !validatePassword()) return;
+
+  const res = await fetch("http://localhost:3000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: nameInput.value,
+      email: emailInput.value,
+      password: passInput.value,
+      role: document.getElementById("role").value
+    })
+  });
+
+  const data = await res.json();
+const msg = document.getElementById("formMessage");
+
+if (!res.ok) {
+  msg.textContent = data.message || "Signup failed";
+  msg.className = "error";
+  msg.style.display = "block";
+  return;
+}
+
+msg.textContent = "Account created successfully! Redirecting to login...";
+msg.className = "success";
+msg.style.display = "block";
+
+setTimeout(() => {
+  window.location.href = "login.html";
+}, 2000);
+
+});
+</script>
+
+</body>
+</html>

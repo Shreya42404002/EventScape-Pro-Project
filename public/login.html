@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | EventScape Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+<section class="auth-container">
+  <div class="auth-card">
+    <h2>Welcome Back</h2>
+    <p>Login to continue to EventScape Pro</p>
+
+    <form id="loginForm" novalidate>
+
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" id="email">
+        <small></small>
+      </div>
+
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" id="password">
+        <small></small>
+      </div>
+
+      <button class="btn primary" id="loginBtn" disabled>Login</button>
+    </form>
+
+    <p class="auth-footer">
+      Don’t have an account? <a href="register.html">Create one</a>
+    </p>
+  </div>
+</section>
+
+<script>
+const email = document.getElementById("email");
+const password = document.getElementById("password");
+const loginBtn = document.getElementById("loginBtn");
+
+function validateEmail() {
+  const val = email.value.trim();
+  const error = email.nextElementSibling;
+  const pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!val) {
+    error.textContent = "Email required";
+    email.className = "invalid";
+    return false;
+  }
+  if (!pattern.test(val)) {
+    error.textContent = "Invalid email";
+    email.className = "invalid";
+    return false;
+  }
+  error.textContent = "";
+  email.className = "valid";
+  return true;
+}
+
+// function validatePassword() {
+//   const val = password.value;
+//   const error = password.nextElementSibling;
+
+//   if (!val) {
+//     error.textContent = "Password required";
+//     password.className = "invalid";
+//     return false;
+//   }
+//   if (val.length < 8) {
+//     error.textContent = "Minimum 8 characters";
+//     password.className = "invalid";
+//     return false;
+//   }
+//   error.textContent = "";
+//   password.className = "valid";
+//   return true;
+// }
+
+
+function validatePassword() {
+  const value = password.value;
+  const error = password.nextElementSibling;
+
+  if (!value) {
+    error.textContent = "Password required";
+    password.className = "invalid";
+    return false;
+  }
+
+  // DO NOT validate length or complexity on login
+  error.textContent = "";
+  password.className = "valid";
+  return true;
+}
+
+
+function checkForm() {
+  loginBtn.disabled = !(validateEmail() & validatePassword());
+}
+
+email.addEventListener("input", checkForm);
+password.addEventListener("input", checkForm);
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  if (!validateEmail() || !validatePassword()) return;
+
+  try {
+    const res = await fetch("http://localhost:3000/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: email.value,
+        password: password.value
+      })
+    });
+
+    const data = await res.json();
+
+    console.log("LOGIN RESPONSE:", data);
+
+    if (!res.ok) {
+      return alert(data.message || "Login failed");
+    }
+
+    // Store token
+    // localStorage.setItem("token", data.token);
+
+    // // ROLE BASED REDIRECTION
+    // if (data.role === "admin") {
+    //   window.location.href = "admin-dashboard.html";
+    // } 
+    // else if (data.role === "organizer") {
+    //   window.location.href = "organizer-dashboard.html";
+    // } 
+    // else {
+    //   window.location.href = "audience-dashboard.html";
+    // }
+
+    // Store authentication details
+// Store token
+localStorage.setItem("token", data.token);
+
+// Extract userId from JWT token (since API does not return it)
+const tokenPayload = JSON.parse(atob(data.token.split('.')[1]));
+localStorage.setItem("userId", tokenPayload.id);
+
+// Store role
+localStorage.setItem("role", data.role);
+
+
+    // ROLE BASED REDIRECTION
+    if (data.role === "admin") {
+      window.location.href = "admin-dashboard.html";
+    } 
+    else if (data.role === "organizer") {
+      window.location.href = "organizer-dashboard.html";
+    } 
+    else {
+      window.location.href = "audience-dashboard.html";
+    }
+
+
+  } catch (err) {
+    console.error(err);
+    alert("Server not reachable");
+  }
+});
+
+</script>
+
+</body>
+</html>

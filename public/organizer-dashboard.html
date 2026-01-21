@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Organizer Dashboard | EventScape Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">EventScape<span>Pro</span></h2>
+
+    <nav>
+      <a class="active" href="organizer-dashboard.html">Dashboard</a>
+      <a href="create-event.html">Create Event</a>
+      <a href="my-events.html">My Events</a>
+      <a href="ticket-sales.html">Ticket Sales</a>
+      <a href="live-monitoring.html">Live Monitoring</a>
+      <a href="incidents.html">Incidents</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <h1>Organizer Dashboard</h1>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle-icon" onclick="toggleTheme()">
+          <span id="themeIcon">🌙</span>
+        </button>
+
+        <div class="user-menu">
+          <img src="https://i.pravatar.cc/40" class="avatar">
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+
+    </header>
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="stat-card blue">
+        <p>Total Events</p>
+        <h2>12</h2>
+        <span>Managed by you</span>
+      </div>
+
+      <div class="stat-card purple">
+        <p>Tickets Sold</p>
+        <h2>8,450</h2>
+        <span>Across all events</span>
+      </div>
+
+      <div class="stat-card teal">
+        <p>Live Events</p>
+        <h2>2</h2>
+        <span>Currently active</span>
+      </div>
+    </section>
+
+    <!-- CONTENT GRID -->
+    <section class="content-grid">
+
+      <!-- MY ACTIVE EVENTS -->
+      <div class="card">
+        <h3 class="section-title">My Active Events</h3>
+
+        <div class="events-preview">
+          <div class="preview-card">
+            <h4>Global Tech Summit 2024</h4>
+            <p>📍 London Convention Center</p>
+            <small>📅 Mar 10, 2026</small>
+          </div>
+
+          <div class="preview-card">
+            <h4>Summer Music Fest ’24</h4>
+            <p>📍 Central Park, NY</p>
+            <small>📅 Jul 15, 2026</small>
+          </div>
+
+          <div class="preview-card">
+            <h4>Local Flavors Food Fair</h4>
+            <p>📍 Community Market</p>
+            <small>📅 Aug 01, 2026</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="card actions">
+        <h3>Quick Actions</h3>
+        <button class="primary">Create New Event</button>
+        <button>View Ticket Sales</button>
+        <button>Manage Profile</button>
+      </div>
+
+      <!-- RECENT ACTIVITY -->
+      <div class="card activity">
+        <h3>Recent Organizer Activity</h3>
+
+        <ul class="activity-list">
+          <li>
+            <span class="icon">📢</span>
+            <span class="text">Event 'Future Tech Summit' published</span>
+            <span class="time">2 hours ago</span>
+          </li>
+          <li>
+            <span class="icon">🎟️</span>
+            <span class="text">15 tickets sold for 'Spring Music Fest'</span>
+            <span class="time">Yesterday</span>
+          </li>
+          <li>
+            <span class="icon">📣</span>
+            <span class="text">Campaign launched for 'Creative Minds Expo'</span>
+            <span class="time">3 days ago</span>
+          </li>
+          <li>
+            <span class="icon">⚠️</span>
+            <span class="text">Incident reported for 'Global Biz Conference'</span>
+            <span class="time">1 week ago</span>
+          </li>
+        </ul>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      © 2026 EventScape Pro
+    </footer>
+
+  </main>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/logout.js"></script>
+
+<!-- ADD THIS NEW FILE -->
+<script type="module" src="js/organizer-dashboard.js"></script>
+
+
+
+</body>
+</html>

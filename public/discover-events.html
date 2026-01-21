@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Discover Events | EventScape Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/discover-events.css" />
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">EventScape<span>Pro</span></h2>
+
+    <nav>
+      <a href="audience-dashboard.html">Dashboard</a>
+      <a href="discover-events.html" class="active">Discover Events</a>
+      <a href="my-bookings.html">My Bookings</a>
+      <a href="#">Tickets</a>
+      <a href="#">Profile</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <h1>Discover Events</h1>
+
+      <div class="topbar-actions">
+        <button class="theme-toggle-icon" onclick="toggleTheme()">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <img src="https://i.pravatar.cc/40" alt="User">
+      </div>
+    </header>
+
+    <section class="discover-layout">
+
+      <!-- FILTERS -->
+      <aside class="filters">
+        <h3>Filters</h3>
+        <input type="text" placeholder="Search events..." />
+
+        <div class="filter-group">
+          <h4 >Categories</h4>
+          <label><input type="checkbox"> Music</label>
+          <label><input type="checkbox"> Sports</label>
+          <label><input type="checkbox"> Tech</label>
+          <label><input type="checkbox"> Food</label>
+          <label><input type="checkbox"> Education</label>
+        </div>
+      </aside>
+
+      <!-- EVENTS -->
+      <section class="events-section">
+        <div class="events-header">
+          <h3>Upcoming Events</h3>
+          <select>
+            <option>Sort by: Popular</option>
+            <option>Price</option>
+            <option>Date</option>
+          </select>
+        </div>
+
+        <div id="eventsGrid" class="events-grid"></div>
+      </section>
+
+    </section>
+
+  </main>
+</div>
+<!-- <script src="/socket.io/socket.io.js"></script>
+<script src="discover-events.js"></script> -->
+
+
+<script src="js/theme.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+<script src="js/discover-events.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/logout.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Audience Dashboard | EventScape Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2 class="logo">EventScape<span>Pro</span></h2>
+
+    <nav>
+      <a class="active" href="audience-dashboard.html">Dashboard</a>
+      <a href="discover-events.html">Discover Events</a>
+      <a href="my-bookings.html">My Bookings</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <h1>Audience Dashboard</h1>
+
+    <div class="topbar-actions">
+      <button class="theme-toggle-icon" onclick="toggleTheme()">
+        <span id="themeIcon">🌙</span>
+      </button>
+
+      <div class="user-menu">
+        <img src="https://i.pravatar.cc/40" id="userAvatar">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+</div>
+
+    </header>
+
+    <!-- STATS -->
+<div class="stats-grid">
+
+  <div class="stat-card">
+    <p>Tickets Booked</p>
+    <h2 id="ticketsBooked">0</h2>
+  </div>
+
+  <div class="stat-card">
+    <p>Upcoming Events</p>
+    <h2 id="upcomingEvents">0</h2>
+  </div>
+
+  <div class="stat-card">
+    <p>Events Attended</p>
+    <h2 id="eventsAttended">0</h2>
+  </div>
+
+</div>
+
+
+    <!-- UPCOMING EVENTS -->
+<section class="card">
+  <h3 class="section-title">Upcoming Events</h3>
+  <div class="events-preview" id="upcomingEventsList"></div>
+</section>
+
+
+    <!-- CONTENT GRID -->
+    <section class="content-grid">
+
+      <!-- RECENT ACTIVITY -->
+      <div class="card activity">
+        <h3>Recent Activity</h3>
+        <ul class="activity-list">
+          <li><span>📅</span> Booked a ticket for 'Future Tech Summit'</li>
+          <li><span>🎟️</span> Ticket sent to email</li>
+          <li><span>👁️</span> Viewed 'Global Innovations Expo'</li>
+          <li><span>👤</span> Friend joined 'Comedy Night'</li>
+        </ul>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="card actions">
+        <h3>Quick Actions</h3>
+        <button class="primary" onclick="location.href='discover-events.html'">Discover New Events</button>
+        <button onclick="location.href='tickets.html'">View My Tickets</button>
+        <button onclick="location.href='profile.html'">Manage Profile</button>
+      </div>
+
+    </section>
+
+    <footer class="footer">
+      © 2026 EventScape Pro
+    </footer>
+
+  </main>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+
+
+
+<script src="js/theme.js"></script>
+<script src="js/logout.js"></script>
+<script type="module" src="js/audience-dashboard.js"></script>
+
+<!-- <script>
+fetch("/api/events")
+  .then(res => res.json())
+  .then(events => {
+    const upcomingBox = document.getElementById("upcomingEvents");
+    const upcomingCount = document.getElementById("upcomingCount");
+
+    upcomingCount.textContent = events.length;
+
+    events.slice(0, 3).forEach(e => {
+      upcomingBox.innerHTML += `
+        <div class="preview-card">
+          <h4>${e.title}</h4>
+          <p>📍 ${e.location}</p>
+          <small>📅 ${new Date(e.date).toDateString()}</small>
+        </div>
+      `;
+    });
+  });
+</script> -->
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+.calendar-btn {
+  background: white;
+  border: 1px solid #ddd;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.booking-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.booking-table th,
+.booking-table td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.confirmed { background: #e6f9f0; color: #0f9d58; }
+.pending { background: #fff7e6; color: #f29900; }
+.canceled { background: #fdeaea; color: #e53935; }
+.rescheduled { background: #ede9fe; color: #6d28d9; }
+
+.action-btn {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-right: 6px;
+}
+
+.view { background: #eef2ff; }
+.cancel { background: #ef4444; color: white; }
+/* ===== Ticket Modal ===== */
+
+.ticket-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.ticket-card {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  background: linear-gradient(180deg, #0f172a, #020617);
+  border-radius: 20px;
+  width: 520px;
+  padding: 30px;
+  position: relative;
+  box-shadow: 0 40px 120px rgba(0,0,0,0.8);
+}
+
+/* Left section */
+.ticket-left h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.ticket-meta {
+  color: #94a3b8;
+  margin-bottom: 18px;
+  line-height: 1.6;
+}
+
+.ticket-id {
+  background: rgba(255,255,255,0.06);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #cbd5f5;
+}
+
+/* Right section */
+.ticket-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-left: 1px dashed rgba(255,255,255,0.2);
+  padding-left: 20px;
+}
+
+.scan-text {
+  font-size: 12px;
+  color: #94a3b8;
+  margin-top: 10px;
+}
+
+/* Close button */
+.close-ticket {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.close-ticket:hover {
+  color: white;
+}

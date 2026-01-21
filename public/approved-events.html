@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Approved Events | EventScape Pro</title>
+
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/admin-dashboard.css" />
+</head>
+
+<body>
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <h2 class="logo">EventScape<span>Pro</span></h2>
+
+      <nav>
+        <a  href="admin-dashboard.html">Dashboard</a>
+        <a href="event-approvals.html">Pending Approvals</a>
+        <a class="active" href="approved-events.html">Approved Events</a>
+        <a href="rejected-events.html">Rejected Events</a>
+        <a href="organizers.html">Organizers</a>
+        <a href="#">Live Monitoring</a>
+        <a href="#">Incidents</a>
+      </nav>
+
+      <div style="margin-top:auto;">
+        <button class="logout-btn" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <header class="topbar">
+        <h1>Approved Events</h1>
+      </header>
+
+      <section class="table-section">
+        <h2>All Approved Events</h2>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Organizer</th>
+              <th>Date</th>
+              <th>Location</th>
+              <th>Price</th>
+            </tr>
+          </thead>
+
+          <tbody id="approvedList">
+            <tr>
+              <td colspan="5">Loading approved events...</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+    </main>
+  </div>
+
+ 
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      alert("Please login as admin first");
+      window.location.href = "login.html";
+    }
+
+    async function loadApproved() {
+      try {
+        const res = await fetch("/api/events/admin/events?status=approved", {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        const events = await res.json();
+
+        const tbody = document.getElementById("approvedList");
+        tbody.innerHTML = "";
+
+        if (events.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5">No approved events found</td>
+            </tr>
+          `;
+          return;
+        }
+
+        events.forEach(e => {
+          tbody.innerHTML += `
+            <tr>
+              <td>${e.title}</td>
+              <td>${e.organizerId?.name || "—"}</td>
+              <td>${new Date(e.date).toDateString()}</td>
+              <td>${e.location || "—"}</td>
+              <td>₹${e.price || 0}</td>
+            </tr>
+          `;
+        });
+
+      } catch (err) {
+        console.error(err);
+        alert("Failed to load approved events");
+      }
+    }
+
+    loadApproved();
+  </script>
+
+   <script src="js/theme.js"></script>
+  <script src="js/logout.js"></script>
+
+</body>
+</html>

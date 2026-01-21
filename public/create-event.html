@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Create Event | EventScape Pro</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/event.css" />
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2 class="logo">EventScape<span>Pro</span></h2>
+      <nav>
+        <a href="organizer-dashboard.html">Dashboard</a>
+        <a class="active" href="create-event.html">Create Event</a>
+        <a href="my-events.html">My Events</a>
+        <a href="ticket-sales.html">Ticket Sales</a>
+        <a href="live-monitoring.html">Live Monitoring</a>
+        <a href="incidents.html">Incidents</a>
+      </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="main-content">
+
+    <header class="topbar">
+      <h1>Create Event</h1>
+    </header>
+
+    <!-- STATUS BOX FOR HYBRID MODEL -->
+    <div id="statusBox" class="card" style="display:none; margin-bottom:20px;">
+      <h3 id="statusTitle"></h3>
+      <p id="statusMessage"></p>
+    </div>
+
+    <form class="event-form" id="eventForm">
+
+      <!-- Event Details -->
+      <div class="card">
+        <h3>Event Details</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Event Name</label>
+            <input type="text" id="name" required>
+          </div>
+
+          <div>
+            <label>Category</label>
+            <select id="category">
+              <option>Technology</option>
+              <option>Music</option>
+              <option>Business</option>
+              <option>Sports</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Date</label>
+            <input type="date" id="date" required>
+          </div>
+
+          <div>
+            <label>Time</label>
+            <input type="time" id="time" required>
+          </div>
+
+          <div class="full">
+            <label>Location</label>
+            <input type="text" id="location" required>
+          </div>
+
+          <div class="full">
+            <label>Description</label>
+            <textarea id="description" rows="4"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket -->
+      <div class="card">
+        <h3>Ticket Details</h3>
+
+        <div class="form-grid">
+          <div>
+            <label>Ticket Name</label>
+            <input type="text" id="ticketName" value="General Admission">
+          </div>
+
+          <div>
+            <label>Price (₹)</label>
+            <input type="number" id="price">
+          </div>
+
+          <div>
+            <label>Quantity</label>
+            <input type="number" id="quantity">
+          </div>
+        </div>
+      </div>
+
+      <!-- Media -->
+      <div class="card">
+        <h3>Event Banner</h3>
+        <input type="file" id="banner">
+      </div>
+
+      <button class="primary submit-btn">Publish Event</button>
+
+    </form>
+
+  </main>
+</div>
+
+<script src="js/create-event.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/logout.js"></script>
+
+</body>
+</html>

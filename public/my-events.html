@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Events | EventScape Pro</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+    <h2 class="logo">EventScape<span>Pro</span></h2>
+    <nav>
+      <a href="organizer-dashboard.html">Dashboard</a>
+      <a href="create-event.html">Create Event</a>
+      <a class="active" href="my-events.html">My Events</a>
+      <a href="ticket-sales.html">Ticket Sales</a>
+      <a href="live-monitoring.html">Live Monitoring</a>
+      <a href="incidents.html">Incidents</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <h1>My Events</h1>
+    </header>
+
+    <!-- Toolbar -->
+    <div class="events-toolbar">
+      <input type="text" id="searchBox" placeholder="Search events...">
+
+      <select id="statusFilter">
+        <option value="">All Status</option>
+        <option value="approved">Approved</option>
+        <option value="pending">Pending</option>
+        <option value="rejected">Rejected</option>
+      </select>
+
+      <div class="view-toggle">
+        <button id="gridBtn" class="active">Grid</button>
+        <button id="tableBtn">Table</button>
+      </div>
+
+      <a href="create-event.html" class="create-btn">+ Create Event</a>
+    </div>
+
+    <!-- GRID VIEW -->
+    <div id="gridView">
+      <div class="events-grid" id="eventsGrid"></div>
+    </div>
+
+    <!-- TABLE VIEW -->
+    <div id="tableView" style="display:none;">
+      <table class="events-table">
+        <thead>
+          <tr>
+            <th>Event</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Location</th>
+            <th>Price</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="eventsTableBody">
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+</div>
+
+<div id="toastContainer"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+
+<script type="module" src="js/my-events.js"></script>
+
+<script src="js/theme.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/logout.js"></script>
+
+<script>
+const gridBtn = document.getElementById("gridBtn");
+const tableBtn = document.getElementById("tableBtn");
+const gridView = document.getElementById("gridView");
+const tableView = document.getElementById("tableView");
+
+gridBtn.onclick = () => {
+  gridView.style.display = "block";
+  tableView.style.display = "none";
+  gridBtn.classList.add("active");
+  tableBtn.classList.remove("active");
+};
+
+tableBtn.onclick = () => {
+  gridView.style.display = "none";
+  tableView.style.display = "block";
+  tableBtn.classList.add("active");
+  gridBtn.classList.remove("active");
+};
+</script>
+
+</body>
+</html>

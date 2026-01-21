@@ -1,0 +1,145 @@
+.discover-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 26px;
+  align-items: start;
+}
+
+/* FILTERS */
+.filters {
+  position: sticky;
+  top: 90px; /* aligns under topbar */
+  background: var(--bg-card);
+  padding: 22px 20px;
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.filters h3 {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.filters input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  font-size: 14px;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.filter-group h4 {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.filter-group label {
+  display: flex;
+  gap: 10px;
+
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+.filters input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+/* EVENTS */
+.events-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 26px;
+}
+
+.event-card {
+  background: var(--bg-card);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: all 0.35s ease;
+}
+
+.event-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 70px rgba(0,0,0,0.25);
+}
+
+.event-card img {
+  height: 180px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.event-content {
+  padding: 18px;
+}
+
+.event-actions button {
+  border-radius: 10px;
+  padding: 8px 14px;
+  border: none;
+  font-weight: 600;
+}
+
+.event-actions .primary {
+  background: linear-gradient(90deg, var(--blue), var(--purple));
+  color: white;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.filter-group h4 {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.filter-group label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.events-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.events-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.events-header h3 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+

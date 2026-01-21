@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Bookings | EventScape Pro</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/my-bookings.css">
+</head>
+
+<body>
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+    <h2 class="logo">EventScape<span>Pro</span></h2>
+    <nav>
+      <a href="audience-dashboard.html">Dashboard</a>
+      <a href="discover-events.html">Discover Events</a>
+      <a class="active" href="my-bookings.html">My Bookings</a>
+      <a href="tickets.html">Tickets</a>
+      <a href="profile.html">Profile</a>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <h1>My Bookings</h1>
+      <button class="calendar-btn">📅 View Calendar</button>
+    </header>
+
+    <div class="card">
+      <h3>My Booked Events</h3>
+
+      <table class="booking-table">
+        <thead>
+          <tr>
+            <th>Event Name</th>
+            <th>Date & Time</th>
+            <th>Status</th>
+            <th>Tickets</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="bookingList"></tbody>
+      </table>
+    </div>
+
+  </main>
+</div>
+<div id="qrModal" class="ticket-modal">
+
+  <div class="ticket-card">
+
+    <div class="ticket-left">
+      <h2 id="ticketEvent"></h2>
+
+      <p class="ticket-meta">
+        📍 <span id="ticketLocation"></span><br>
+        📅 <span id="ticketDate"></span>
+      </p>
+
+      <div class="ticket-id">
+        Ticket ID: <span id="ticketId"></span>
+      </div>
+    </div>
+
+    <div class="ticket-right">
+      <canvas id="qrCanvas"></canvas>
+      <p class="scan-text">Scan at entry gate</p>
+    </div>
+
+<button type="button" class="close-ticket" id="closeTicketBtn">✕</button>
+
+
+  </div>
+</div>
+
+
+<script src="js/my-bookings.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/logout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+
+
+</body>
+</html>
